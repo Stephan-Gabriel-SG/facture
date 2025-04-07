@@ -1,3 +1,7 @@
+* {
+  margin: 0;
+  padding: 0;
+}
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1;
@@ -23,6 +27,7 @@ nav {
   justify-content: space-around;
   align-items: center;
   position: sticky;
+  padding: 15px;
   top: 0;
   z-index: 1000;
   background-color: white;
@@ -32,8 +37,29 @@ body {
   display: flex;
   min-width: 320px;
   min-height: 100vh;
+  overflow-x: hidden;
 }
-
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-block: 30px;
+}
+th,
+td {
+  border-bottom: 1px solid;
+  padding-block: 10px;
+  text-align: center;
+}
+th {
+  background-color: rgb(235, 235, 235);
+  border-bottom: 2px double;
+}
+select {
+  padding: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
 h1 {
   font-size: 3.2em;
   line-height: 1.1;
@@ -47,7 +73,7 @@ button {
   font-weight: 500;
   font-family: inherit;
   color: aliceblue;
-  background-color: #1a1a1a;
+  background-color: #ff6363;
   cursor: pointer;
   transition: border-color 0.25s;
 }
@@ -57,6 +83,11 @@ button:hover {
 button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
+}
+.btn-opt {
+  font-size: 0.9rem;
+  padding: 5px 10px;
+  background: #5b5bff;
 }
 
 @media print {
@@ -71,10 +102,31 @@ button:focus-visible {
   input[type="file"] {
     display: none;
   }
+  input {
+    border: none;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+  }
+  input {
+    display: inline-block;
+    width: auto;
+    text-align: left;
+  }
   nav {
     display: none;
   }
+  select {
+    border: none;
+  }
+  .vertical-opt-container,
+  .hidden-on-print {
+    display: none;
+  }
 }
+.see-result .hidden-on-print,
+.see-result input[type="file"],
+.see-result .hidden,
 .see-result button {
   display: none;
 }
@@ -82,9 +134,12 @@ button:focus-visible {
   border: none;
   padding: 0;
 }
-.see-result input[type="file"] {
-  display: none;
-}
 .see-result .status-button {
   display: block;
+}
+.see-result select {
+  border: none;
+  background: none;
+  appearance: none;
+  padding: 0;
 }
