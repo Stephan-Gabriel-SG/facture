@@ -12,7 +12,8 @@ import {
   Rows2,
   Trash2,
 } from "lucide-react";
-
+import { format } from "date-fns";
+import { fr } from "date-fns/locale";
 const BillContainer = styled.div`
   position: relative;
   width: 100vw;
@@ -81,20 +82,20 @@ function EditedInput({
   return (
     <div className={!visibleOnPrint ? "hidden-on-print" : ""}>
       <HorizontalBlock style={{ maxWidth: "150px" }}>
-        <button className="btn-opt" onClick={() => setIsBold(!isBold)}>
+        <button className='btn-opt' onClick={() => setIsBold(!isBold)}>
           <Bold size={12} />
         </button>
-        <button className="btn-opt" onClick={() => setIsItalic(!isItalic)}>
+        <button className='btn-opt' onClick={() => setIsItalic(!isItalic)}>
           <Italic size={12} />
         </button>
         <button
-          className="btn-opt"
+          className='btn-opt'
           onClick={() => setDispositionColumn(!dispositionColumn)}
         >
           {dispositionColumn ? <Rows2 size={12} /> : <Columns2 size={12} />}
         </button>
         <button
-          className="btn-opt"
+          className='btn-opt'
           onClick={() => setVisibleOnPrint(!visibleOnPrint)}
         >
           {visibleOnPrint ? <Eye size={12} /> : <EyeOff size={12} />}
@@ -128,7 +129,24 @@ function App() {
   const [total, setTotal] = useState(table.reduce((a, b) => a + b.HT, 0));
   const [currency, setCurrency] = useState("€");
   const [currencyToWord, setCurrencyToWord] = useState("");
-
+  const [invoice, setInvoice] = useState({
+    seller: {
+      name: "",
+      address: "",
+      email: "",
+      tel: "",
+      nif: "",
+      stat: "",
+    },
+    buyer: {
+      name: "",
+      address: "",
+      email: "",
+      tel: "",
+      nif: "",
+      stat: "",
+    },
+  });
   useEffect(() => {
     setTotal(table.reduce((a, b) => parseFloat(a) + parseFloat(b.HT), 0));
   }, [table]);
@@ -149,7 +167,7 @@ function App() {
         <h2>SG' Facture</h2>
         <HorizontalBlock style={{ justifyContent: "flex-end" }}>
           <button
-            className="status-button"
+            className='status-button'
             onClick={() => {
               setSeeResult(true);
               window.print();
@@ -158,16 +176,16 @@ function App() {
             Imprimer
           </button>
           <button
-            className="status-button"
+            className='status-button'
             onClick={() => setSeeResult(!seeResult)}
           >
             {seeResult ? "Edition" : "Resultat"}
           </button>
           <Input
-            className="status-button"
+            className='status-button'
             value={currency}
             onChange={({ target }) => setCurrency(target.value)}
-            placeholder="Monnaie"
+            placeholder='Monnaie'
           />
         </HorizontalBlock>
       </nav>
@@ -185,45 +203,59 @@ function App() {
               </Label>
             )}
             <Input
-              type="file"
-              accept=".jpeg, .jpg, .png, .svg"
+              type='file'
+              accept='.jpeg, .jpg, .png, .svg'
               onChange={(e) => {
                 setOrgLogoFile(e.target.files[0]);
               }}
             />
 
-            <EditedInput placeholder="GR Tech" />
-            <EditedInput placeholder="Adresse" />
-            <EditedInput placeholder="Code postal" />
-            <EditedInput placeholder="Email" />
-            <EditedInput placeholder="Tél" />
-            <EditedInput label="NIF:" bold={true} placeholder="NIF" />
-            <EditedInput label="STAT:" bold={true} placeholder="STAT" />
+            <EditedInput placeholder='GR Tech' />
+            <EditedInput
+              placeholder='Adresse'
+              initValue='Antsirabe Madagascar'
+            />
+            <EditedInput placeholder='Code postal' initValue='110 Antsirabe' />
+            <EditedInput placeholder='Email' />
+            <EditedInput placeholder='Tél' />
+            <EditedInput
+              label='NIF:'
+              bold={true}
+              placeholder='NIF'
+              initValue='5019094922'
+            />
+            <EditedInput
+              label='STAT:'
+              bold={true}
+              placeholder='STAT'
+              initValue='63122 12 2025 0 00103'
+            />
           </VerticalBlock>
 
           <VerticalBlock>
             <Title>Facture</Title>
             <EditedInput
               label={"Réference:"}
-              initValue={""}
+              initValue={format(new Date(), "dMMyy-")}
               bold={true}
               italic={false}
             />
             <EditedInput
               label={"Date:"}
-              initValue={new Date()}
+              initValue={format(new Date(), "d MMMM yyyy", { locale: fr })}
               bold={true}
               italic={false}
-              inputType={"date"}
+              inputType={"text"}
             />
             <div style={{ marginTop: "50px" }}></div>
             <Label>Client :</Label>
             <EditedInput bold={true} placeholder="ARCHIT'AIDE" />
-            <EditedInput placeholder="Adresse" />
-            <EditedInput placeholder="Code postal" />
-            <EditedInput placeholder="Email" />
-            <EditedInput placeholder="Tél" />
-            <EditedInput label="SIRET:" bold={true} placeholder="SIRET" />
+            <EditedInput placeholder='Nom' />
+            <EditedInput placeholder='Adresse' />
+            <EditedInput placeholder='Code postal' />
+            <EditedInput placeholder='Email' />
+            <EditedInput placeholder='Tél' />
+            <EditedInput label='SIREN:' bold={true} placeholder='SIRET' />
           </VerticalBlock>
         </HorizontalBlock>
         <HorizontalBlock>
@@ -244,28 +276,30 @@ function App() {
             <tbody>
               {table.map((val) => (
                 <tr key={val.id}>
-                  <td
-                    style={{
-                      display: "flex",
-                      gap: "5px",
-                      alignItems: "center",
-                      justifyContent: "space-around",
-                    }}
-                  >
-                    <div className="vertical-opt-container">
-                      <ModalTableBill table={val} setTable={setTable} />
-                      <button
-                        className="btn-opt"
-                        onClick={() => {
-                          setTable((oldvalue) =>
-                            oldvalue.filter((tab) => tab.id != val.id)
-                          );
-                        }}
-                      >
-                        <Trash2 size={12} />
-                      </button>
+                  <td>
+                    <div
+                      style={{
+                        display: "flex",
+                        gap: "5px",
+                        alignItems: "center",
+                        justifyContent: "space-around",
+                      }}
+                    >
+                      <div className='vertical-opt-container'>
+                        <ModalTableBill table={val} setTable={setTable} />
+                        <button
+                          className='btn-opt'
+                          onClick={() => {
+                            setTable((oldvalue) =>
+                              oldvalue.filter((tab) => tab.id != val.id)
+                            );
+                          }}
+                        >
+                          <Trash2 size={12} />
+                        </button>
+                      </div>
+                      {val.ref}
                     </div>
-                    {val.ref}
                   </td>
                   <td>{val.designation}</td>
                   <td>{val.unity}</td>
@@ -333,13 +367,13 @@ function App() {
             <br />
             <EditedInput
               bold={true}
-              label="Délai de paiement"
-              placeholder="30 jours"
+              label='Délai de paiement'
+              placeholder='30 jours'
             />
             <EditedInput
               bold={true}
-              label="Pénalité de retard"
-              placeholder="3 fois le taux légal"
+              label='Pénalité de retard'
+              placeholder='3 fois le taux légal'
             />
             <div>
               <strong>Mode de paiement :</strong>
@@ -347,18 +381,18 @@ function App() {
                 className={paymentMode == "autre" ? "hidden" : ""}
                 onChange={({ target }) => setPaymentMode(target.value)}
               >
-                <option value="Taptap Send">Taptap Send</option>
-                <option value="Virement Bancaire">Virement Bancaire</option>
-                <option value="Paypal">Paypal</option>
-                <option value="Payoneer">Payoneer</option>
-                <option value="autre">Autre</option>
+                <option value='Taptap Send'>Taptap Send</option>
+                <option value='Virement Bancaire'>Virement Bancaire</option>
+                <option value='Paypal'>Paypal</option>
+                <option value='Payoneer'>Payoneer</option>
+                <option value='autre'>Autre</option>
               </select>
               {paymentMode == "autre" && (
                 <>
                   {""}
                   <Input
                     $bold={true}
-                    type="text"
+                    type='text'
                     value={customPaymentMode}
                     onChange={({ target }) =>
                       setCustomPaymentMode(target.value)
