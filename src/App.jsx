@@ -617,12 +617,7 @@ export default function App() {
           >
             <Plus size={15} /> Ajouter une ligne
           </button>
-
           <div className='bottom'>
-            <p className='words'>
-              Arrêtée la présente facture à la somme de{" "}
-              <strong>{amountInWords(total, cur)}</strong>.
-            </p>
             <div className='totals' data-style={inv.totalStyle}>
               <div className='row'>
                 <span>Sous-total HT</span>
@@ -653,7 +648,10 @@ export default function App() {
               </div>
             </div>
           </div>
-
+          <p className='words'>
+            Arrêtée la présente facture à la somme de{" "}
+            <strong>&quot;{amountInWords(total, cur)}&quot;</strong>.
+          </p>
           <section className={`payment ${payOn ? "" : "empty"}`}>
             <h3>Conditions de paiement</h3>
             <div className='pay-list'>

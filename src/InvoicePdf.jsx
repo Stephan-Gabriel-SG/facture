@@ -150,7 +150,7 @@ export default function InvoicePdf({
             {inv.logo ? (
               <Image
                 src={inv.logo}
-                style={{ maxWidth: 130, maxHeight: 70, objectFit: "contain" }}
+                style={{ maxWidth: 90, maxHeight: 70, objectFit: "contain" }}
               />
             ) : null}
           </View>
@@ -233,17 +233,10 @@ export default function InvoicePdf({
         <View
           wrap={false}
           style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-            alignItems: "flex-start",
             marginTop: 20,
           }}
         >
-          <Text style={{ width: "52%", color: MUTED }}>
-            Arrêtée la présente facture à la somme de{" "}
-            <Text style={{ color: INK, fontWeight: "bold" }}>{words}</Text>.
-          </Text>
-          <View style={{ width: 210 }}>
+          <View style={{ width: 210, marginLeft: "auto" }}>
             <View
               style={{
                 flexDirection: "row",
@@ -290,7 +283,13 @@ export default function InvoicePdf({
             </View>
           </View>
         </View>
-
+        <Text style={{ width: "100%", color: MUTED, marginTop: 20 }}>
+          Arrêtée la présente facture à la somme de{" "}
+          <Text style={{ color: INK, fontWeight: "bold" }}>
+            &quot;{words}&quot;
+          </Text>
+          .
+        </Text>
         {payRows.some(Boolean) && (
           <View wrap={false} style={{ marginTop: 28, width: "60%" }}>
             <Text style={h3}>Conditions de paiement</Text>

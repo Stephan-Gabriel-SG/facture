@@ -107,7 +107,7 @@ button.add {
   gap: 24px;
 }
 .logo {
-  max-width: 160px;
+  max-width: 130px;
   max-height: 90px;
   object-fit: contain;
   display: block;
@@ -360,14 +360,15 @@ td.empty {
 }
 .words {
   flex: 1;
-  max-width: 55%;
   line-height: 1.4;
+  padding-top: 5%;
   color: var(--muted);
 }
 .words strong {
   color: var(--ink);
 }
 .totals {
+  margin-left: auto;
   min-width: 290px;
 }
 .totals .row {
