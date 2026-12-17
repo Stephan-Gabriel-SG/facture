@@ -100,7 +100,7 @@ const INITIAL = {
   margin: "16",
   blocks: [],
   fmt: { "seller.name": { bold: true }, "client.name": { bold: true } },
-  number: `${format(new Date(), "yyyyMM")}-001`,
+  number: `${format(new Date(), "ddMMyy")}-001`,
   date: format(new Date(), "yyyy-MM-dd"),
   seller: {
     name: "",
