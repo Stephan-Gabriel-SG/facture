@@ -563,15 +563,23 @@ export default function App() {
                     />
                   </td>
                   <td>
-                    <Field
-                      className='num'
-                      type='number'
-                      min='0'
-                      step='any'
-                      value={it.price}
-                      onChange={(v) => upItem(it.id, "price", v)}
-                      placeholder='0.00'
-                    />
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                      }}
+                    >
+                      <Field
+                        className='num'
+                        type='number'
+                        min='0'
+                        step='any'
+                        value={it.price}
+                        onChange={(v) => upItem(it.id, "price", v)}
+                        placeholder='0.00'
+                      />
+                      <span>{inv.currency}</span>
+                    </div>
                   </td>
                   <td className='num'>
                     {money(num(it.qty) * num(it.price), cur)}

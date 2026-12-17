@@ -223,7 +223,9 @@ export default function InvoicePdf({
             <Text style={cell(0)}>{it.designation}</Text>
             <Text style={cell(9)}>{it.unit}</Text>
             <Text style={cell(9, 1)}>{num(it.qty)}</Text>
-            <Text style={cell(16, 1)}>{mon(num(it.price))}</Text>
+            <Text style={cell(16, 1)}>
+              {`${clean(num(it.price).toFixed(2).replace(".", ","))} ${inv.currency || "€"}`}
+            </Text>
             <Text style={cell(17, 1)}>{mon(num(it.qty) * num(it.price))}</Text>
           </View>
         ))}
